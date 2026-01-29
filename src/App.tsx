@@ -74,6 +74,41 @@ function App() {
         <br />
         <br />
         <button onClick={() => addCall(input)}>Add</button>
+        <br /><br />
+        <button onClick={()=>{
+          apiQueuer.addTask(()=>fetch("https://jsonplaceholder.typicode.com/todos/1").then(el=>{
+            console.log("called todos 1");
+          setInput(prev=>prev+1);
+
+            return 1;
+          }))
+
+           apiQueuer.addTask(()=>fetch("https://jsonplaceholder.typicode.com/posts/1").then(el=>{
+            console.log("called posts 1");
+          setInput(prev=>prev+1);
+
+            return 2;
+          }))
+           apiQueuer.addTask(()=>fetch("https://jsonplaceholder.typicode.com/posts/2").then(el=>{
+            console.log("called posts 2");
+          setInput(prev=>prev+1);
+
+            return 3;
+          }))
+           apiQueuer.addTask(()=>fetch("https://jsonplaceholder.typicode.com/posts/3").then(el=>{
+            console.log("called posts 3");
+          setInput(prev=>prev+1);
+
+            return 4;
+          }))
+           apiQueuer.addTask(()=>fetch("https://jsonplaceholder.typicode.com/todos/2").then(el=>{
+            console.log("called todos 2");
+          setInput(prev=>prev+1);
+
+            return 5;
+          }))
+          setInput(prev=>prev+1);
+        }}>Call 5 Real Api (see progress in console [apiQueuer state changes might not be reflected instantly])</button>
       </div>
       <div>
         {returnedValues.map(el=><>
